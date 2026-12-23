@@ -1,0 +1,35 @@
+
+name: Build NOVA SCREEN Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Compilar Windows
+        run: npm run build:win
+
+      - name: Guardar instaladores
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-SCREEN-Windows
+          path: |
+            dist/*.exe
+            release/*.exe
+          if-no-files-found: error
