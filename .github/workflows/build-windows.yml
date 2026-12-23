@@ -20,7 +20,10 @@ jobs:
           node-version: 22
 
       - name: Instalar dependencias
-        run: npm install
+        run: npm install --package-lock=false --include=optional
+
+      - name: Verificar binding de Windows
+        run: npm ls @rolldown/binding-win32-x64-msvc
 
       - name: Compilar Windows
         run: npm run build:win
